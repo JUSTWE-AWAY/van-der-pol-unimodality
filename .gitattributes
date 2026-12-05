@@ -1,0 +1,6 @@
+# Exact imported sources carry their original SHA-256; preserve LF and CRLF byte identities.
+* -text whitespace=cr-at-eol
+# Some historical source files have a frozen terminal blank line; do not rewrite them.
+certificates/** whitespace=cr-at-eol,-blank-at-eof
+docs/source-notes/** whitespace=cr-at-eol,-blank-at-eof
+lean/** whitespace=cr-at-eol,-blank-at-eof

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository and the accompanying preprint."
+type: software
+title: "Strict unimodality of the van der Pol amplitude: reproducibility code"
+authors:
+  - family-names: Yan
+    given-names: Zefei
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/JUSTWE-AWAY/van-der-pol-unimodality"

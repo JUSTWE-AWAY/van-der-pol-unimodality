@@ -1,0 +1,239 @@
+{
+  "format": "odani-exact-replay-receipt-v1",
+  "date": "2026-12-02",
+  "python_version": "3.13.12",
+  "host": "Windows x86-64",
+  "scope": "four separately executed repository modes; all nine checker commands passed",
+  "source_map_sha256": "47e2aa452c6a97bec040788a89256a6565b38f7b8f5c17a731c6623a8e999c4b",
+  "source_count_before_after_each": 74,
+  "derived_paths": "Repository path normalized to '.', output path to '<output>'; raw hashes retain original log identities.",
+  "prior_attempt": "Frozen combined runner aborted with MemoryError in weak independent cell 6; unchanged-input retry succeeded.",
+  "runs": [
+    {
+      "part": "weak",
+      "command": "python -I -B reproduce.py --part weak --out <output>",
+      "commands": [
+        {
+          "name": "weak-primary",
+          "argv_after_python": [
+            "-I",
+            "-B",
+            "-c",
+            "import pathlib,runpy,sys;p=pathlib.Path(sys.argv.pop(1)).resolve();sys.path.insert(0,str(p.parent));runpy.run_path(str(p),run_name='__main__')",
+            "<output>\\weak\\certify_sensitivities.py",
+            "--candidate",
+            "candidate02.json",
+            "--out",
+            "recomputed.json"
+          ],
+          "exit_code": 0,
+          "started_utc": "2026-12-02T07:32:01.818185+00:00",
+          "seconds": 29.880809,
+          "original_log_sha256": "8ca29e83f2d49ee27146fa4418e1b3e34aca653870e82dc67c5e4def44d28405",
+          "derived_log": "docs/replay/weak-primary.txt",
+          "derived_log_sha256": "0bf825d48d4c5f4f9c7c48eca4ece6235a608f073b321e98c3d9417ddcc49d34"
+        },
+        {
+          "name": "weak-independent",
+          "argv_after_python": [
+            "-I",
+            "-B",
+            "-c",
+            "import pathlib,runpy,sys;p=pathlib.Path(sys.argv.pop(1)).resolve();sys.path.insert(0,str(p.parent));runpy.run_path(str(p),run_name='__main__')",
+            "<output>\\weak\\verify_sensitivities_independent.py",
+            "--certificate",
+            "certificate02.json",
+            "--out",
+            "independent.json"
+          ],
+          "exit_code": 0,
+          "started_utc": "2026-12-02T07:32:31.700206+00:00",
+          "seconds": 58.744026,
+          "original_log_sha256": "c5f96c9194b4e0b11a76914427e5cd85bb84ae49da7cbee93157184ea97fbc92",
+          "derived_log": "docs/replay/weak-independent.txt",
+          "derived_log_sha256": "2aa36f689f2c939b4c5274369862c00ec70ba325385e7cc312175f6e9f2fe62c"
+        }
+      ],
+      "additional_checks": [
+        {
+          "name": "weak certificate exact-field identity",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "part": "compact",
+      "command": "python -I -B reproduce.py --part compact --out <output>",
+      "commands": [
+        {
+          "name": "compact-primary",
+          "argv_after_python": [
+            "-I",
+            "-B",
+            ".\\certificates\\compact\\verify_unimodality.py",
+            "--lo",
+            "1/4",
+            "--hi",
+            "20",
+            "--transition-lo",
+            "16/5",
+            "--transition-hi",
+            "17/5",
+            ".\\certificates\\compact\\01-inc.cert.gz",
+            ".\\certificates\\compact\\02-inc.cert.gz",
+            ".\\certificates\\compact\\03-inc.cert.gz",
+            ".\\certificates\\compact\\04-transition.cert.gz",
+            ".\\certificates\\compact\\05-dec.cert.gz",
+            ".\\certificates\\compact\\06-dec.cert.gz",
+            ".\\certificates\\compact\\07-dec.cert.gz"
+          ],
+          "exit_code": 0,
+          "started_utc": "2026-12-02T07:36:11.566085+00:00",
+          "seconds": 131.369695,
+          "original_log_sha256": "6911ca137809dc54da9417aa37499750399f7b350509205f446b7258ef67823b",
+          "derived_log": "docs/replay/compact-primary.txt",
+          "derived_log_sha256": "1c021ae84798e45f3f7de2ab9b79b45529bb971b4e8da92d803ec9601840e582"
+        },
+        {
+          "name": "compact-independent",
+          "argv_after_python": [
+            "-I",
+            "-B",
+            ".\\certificates\\compact\\audit_unimodality.py",
+            "--lo",
+            "1/4",
+            "--hi",
+            "20",
+            "--transition-lo",
+            "16/5",
+            "--transition-hi",
+            "17/5",
+            ".\\certificates\\compact\\01-inc.cert.gz",
+            ".\\certificates\\compact\\02-inc.cert.gz",
+            ".\\certificates\\compact\\03-inc.cert.gz",
+            ".\\certificates\\compact\\04-transition.cert.gz",
+            ".\\certificates\\compact\\05-dec.cert.gz",
+            ".\\certificates\\compact\\06-dec.cert.gz",
+            ".\\certificates\\compact\\07-dec.cert.gz"
+          ],
+          "exit_code": 0,
+          "started_utc": "2026-12-02T07:38:22.936197+00:00",
+          "seconds": 160.502726,
+          "original_log_sha256": "1eed8a4011614d933ba3b38c2a4a9313792364c773f06dc21b35fbf56f3886d1",
+          "derived_log": "docs/replay/compact-independent.txt",
+          "derived_log_sha256": "c2ef4643f1ecef3b556d0ec6f78092a4dca885caa37d4658f59ae93008a0514b"
+        }
+      ],
+      "additional_checks": []
+    },
+    {
+      "part": "strong",
+      "command": "python -I -B reproduce.py --part strong --out <output>",
+      "commands": [
+        {
+          "name": "strong-primary",
+          "argv_after_python": [
+            "-I",
+            "-B",
+            ".\\certificates\\strong\\verify_fold_lower.py",
+            "--at20",
+            "--data",
+            "<output>\\strong-fold.json"
+          ],
+          "exit_code": 0,
+          "started_utc": "2026-12-02T07:36:25.871893+00:00",
+          "seconds": 0.119864,
+          "original_log_sha256": "eb2a758b85005a9b215bd1126ef9e53ed265eea7d29ecd6d137632deee3974b1",
+          "derived_log": "docs/replay/strong-primary.txt",
+          "derived_log_sha256": "edd1cb48dd4faf5cc6690135a4177d8593fc8ff0f5425a611a465efd33434e55"
+        }
+      ],
+      "additional_checks": [
+        {
+          "name": "strong 192-cell exact identity",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "part": "upper",
+      "command": "python -I -B reproduce.py --part upper --out <output>",
+      "commands": [
+        {
+          "name": "upper-primary",
+          "argv_after_python": [
+            "-I",
+            "-B",
+            ".\\certificates\\upper\\verify_scalar_envelope.py",
+            "--extend-to-zero",
+            ".\\certificates\\upper\\compact-1over128-to-sixteen.json.gz"
+          ],
+          "exit_code": 0,
+          "started_utc": "2026-12-02T07:36:26.487184+00:00",
+          "seconds": 8.028267,
+          "original_log_sha256": "32c50b44866ac618cebd14619a52ca18971372b71dd9320dacbd95c9809e5d59",
+          "derived_log": "docs/replay/upper-primary.txt",
+          "derived_log_sha256": "323edfbc140b8d9fbeec44e5526c1ba6c59fcfa210e79f38b01391f53644f5d8"
+        },
+        {
+          "name": "upper-independent",
+          "argv_after_python": [
+            "-I",
+            "-B",
+            ".\\certificates\\upper\\audit_coordinator_certificate.py",
+            ".\\certificates\\upper\\compact-1over128-to-sixteen.json.gz",
+            "--lo",
+            "1/128",
+            "--hi",
+            "16",
+            "--extend-zero"
+          ],
+          "exit_code": 0,
+          "started_utc": "2026-12-02T07:36:34.515750+00:00",
+          "seconds": 1.422414,
+          "original_log_sha256": "10c2be665ad64c2722ee02b5fc7864081131719e340db9c37dc442254f912218",
+          "derived_log": "docs/replay/upper-independent.txt",
+          "derived_log_sha256": "d032bd363e72fe84811f28d5fff411aef2c42ece0ce8f7ee7f68cbd3ab683405"
+        },
+        {
+          "name": "upper-strong-constants",
+          "argv_after_python": [
+            "-I",
+            "-B",
+            ".\\certificates\\upper\\verify_coord_m16.py"
+          ],
+          "exit_code": 0,
+          "started_utc": "2026-12-02T07:36:35.938534+00:00",
+          "seconds": 0.057204,
+          "original_log_sha256": "45ab4f39850239f485a68fa907c143b184bfe8588e0edb749b97388e0b9d1f3c",
+          "derived_log": "docs/replay/upper-strong-constants.txt",
+          "derived_log_sha256": "78533e163e6ed716788dab96372477160b3b56b60be6857872e3d580b9024ae5"
+        },
+        {
+          "name": "upper-alternative",
+          "argv_after_python": [
+            "-I",
+            "-B",
+            ".\\certificates\\upper\\verify_certificate.py",
+            "--lo",
+            "1/4",
+            "--hi",
+            "16",
+            ".\\certificates\\upper\\part-01.cert.gz",
+            ".\\certificates\\upper\\part-02.cert.gz",
+            ".\\certificates\\upper\\part-03.cert.gz",
+            ".\\certificates\\upper\\part-04.cert.gz",
+            ".\\certificates\\upper\\part-05-tight.cert.gz"
+          ],
+          "exit_code": 0,
+          "started_utc": "2026-12-02T07:36:35.996039+00:00",
+          "seconds": 15.543415,
+          "original_log_sha256": "fea6b48331d29a76948e57e3b73ccf3b6c5953ec3c524cef56127fcd773508da",
+          "derived_log": "docs/replay/upper-alternative.txt",
+          "derived_log_sha256": "055d8ba1c31ef9f1acdfef39008dc2e7c751caefacc7d4b23ed22e98444be501"
+        }
+      ],
+      "additional_checks": []
+    }
+  ]
+}
