@@ -8,3 +8,12 @@ authors:
 version: 1.0.0
 license: Apache-2.0
 repository-code: "https://github.com/JUSTWE-AWAY/van-der-pol-unimodality"
+preferred-citation:
+  type: unpublished
+  title: "Strict unimodality of the limit-cycle amplitude of the van der Pol oscillator"
+  authors:
+    - family-names: Yan
+      given-names: Zefei
+  year: 2026
+  doi: "10.5281/zenodo.24857297"
+  url: "https://doi.org/10.5281/zenodo.24857297"

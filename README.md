@@ -7,7 +7,7 @@ first-derivative signs on both branches and the negativity of the second
 derivative at the peak.
 
 - [Lean main theorems](lean/Unimodality.lean) and [scope of verification](docs/VERIFICATION_SCOPE.md).
-- [Exact arithmetic replay receipt](docs/EXACT_REPLAY_RECEIPT.json). The preprint is deposited separately.
+- [Exact arithmetic replay receipt](docs/EXACT_REPLAY_RECEIPT.json). [Read or cite the Zenodo preprint](https://doi.org/10.5281/zenodo.24857297).
 
 The proof addresses [Liu and Zhuang's Conjecture 1.1](https://arxiv.org/html/2609.27305v2)
 about the unique positive critical point.
